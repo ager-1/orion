@@ -4,6 +4,8 @@
 #include "Layer.h"
 #include "OrionEngine/Log.h"
 #include "OrionEngine/Input.h"
+#include "OrionEngine/MouseButtonCodes.h"
+#include "OrionEngine/KeyCodes.h"
 #include "OrionEngine/ImGui/ImGuiLayer.h"
 //#include <stdio.h>
 //--Entry Point---

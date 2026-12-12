@@ -63,6 +63,8 @@
     <ClInclude Include="src\oepch.h" />
     <ClInclude Include="src\OrionEngine\Input.h" />
     <ClInclude Include="src\Platform\Windows\WindowsInput.h" />
+    <ClInclude Include="src\OrionEngine\KeyCodes.h" />
+    <ClInclude Include="src\OrionEngine\MouseButtonCodes.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Layer.cpp" />

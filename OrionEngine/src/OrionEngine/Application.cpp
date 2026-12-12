@@ -13,7 +13,6 @@ namespace OrionEngine {
         m_Window = std::unique_ptr<Window>(Window::Create());
         m_Window->SetEventCallback(BIND_EVENT_FN(OnEvent));
     }
-
     Application::~Application() {
     }
     void Application::PushLayer(Layer* layer) {
@@ -41,8 +40,6 @@ namespace OrionEngine {
             glClear(GL_COLOR_BUFFER_BIT);
             for (Layer* layer : m_LayerStack)
                 layer->OnUpdate();
-            auto [x, y] = Input::GetMousePosition();
-            OE_CORE_TRACE("{0}, {1}", x, y);
             m_Window->OnUpdate();
         }
     }
