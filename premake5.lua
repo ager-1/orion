@@ -24,6 +24,7 @@ project "OrionEngine"
     objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
     pchheader "oepch.h"
     pchsource "OrionEngine/src/oepch.cpp"
+    staticruntime "off"
 
     files 
     {
@@ -47,7 +48,6 @@ project "OrionEngine"
     }
     filter "system:windows"
         cppdialect "C++17"
-        staticruntime "On"
         systemversion "latest"
         buildoptions {"/utf-8"}
         defines
@@ -63,17 +63,17 @@ project "OrionEngine"
 
     filter "configurations:Debug"
         defines "OE_DEBUG"
-        buildoptions "/MDd"
+        runtime "Debug"
         symbols "On"
 
     filter "configurations:Release"
         defines "OE_RELEASE"
-        buildoptions "/MD"
+        runtime "Release"
         optimize "On"
 
     filter "configurations:Dist"
         defines "OE_DIST"
-        buildoptions "/MD"
+        runtime "Release"
         optimize "On"
 
 project "Sandbox"
@@ -82,6 +82,7 @@ project "Sandbox"
     language "C++"
     targetdir ("bin/" .. outputdir .. "/%{prj.name}")
     objdir ("bin-int/" .. outputdir .. "/%{prj.name}")
+    staticruntime "off"
 
     files 
     {
@@ -102,7 +103,6 @@ project "Sandbox"
 
     filter "system:windows"
         cppdialect "C++17"
-        staticruntime "On"
         systemversion "latest"
         buildoptions {"/utf-8"}
         defines
@@ -112,15 +112,15 @@ project "Sandbox"
 
     filter "configurations:Debug"
         defines "OE_DEBUG"
-        buildoptions "/MDd"
+        runtime "Debug"
         symbols "On"
 
     filter "configurations:Release"
         defines "OE_RELEASE"
-        buildoptions "/MD"
+        runtime "Release"
         optimize "On"
 
     filter "configurations:Dist"
         defines "OE_DIST"
-        buildoptions "/MD"
+        runtime "Release"
         optimize "On"
