@@ -4,6 +4,7 @@
 #include "LayerStack.h"
 #include "Events/Event.h"
 #include "OrionEngine/Events/ApplicationEvent.h"
+#include "OrionEngine/ImGui/ImGuiLayer.h"
 namespace OrionEngine {
 
 	class ORIONENGINE_API Application
@@ -21,6 +22,7 @@ namespace OrionEngine {
 	private:
 		bool OnWindowClose(WindowCloseEvent& e);
 		std::unique_ptr<Window> m_Window;
+		ImGuiLayer* m_ImGuiLayer;
 		bool m_Running = true;
 		LayerStack m_LayerStack;
 	private:

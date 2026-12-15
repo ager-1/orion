@@ -2,6 +2,7 @@
 #include <crtdbg.h>
 #include <cstddef>
 #include <OrionEngine.h>
+#include <imgui/imgui.h>
 class ExampleLayer :public OrionEngine::Layer {
 public:
 	ExampleLayer()
@@ -19,7 +20,6 @@ class Sandbox : public OrionEngine::Application {
 public:
 	Sandbox() {
 		PushLayer(new ExampleLayer());
-		PushOverlay(new OrionEngine::ImGuiLayer());
 	}
 	~Sandbox() {
 

@@ -12,6 +12,7 @@ IncludeDir = {}
 IncludeDir["GLFW"] = "OrionEngine/vendor/GLFW/include"
 IncludeDir["Glad"] = "OrionEngine/vendor/Glad/include"
 IncludeDir["ImGui"] = "OrionEngine/vendor/imgui"
+IncludeDir["glm"] = "OrionEngine/vendor/glm"
 include "OrionEngine/vendor/GLFW" 
 include "OrionEngine/vendor/Glad" 
 include "OrionEngine/vendor/imgui" 
@@ -29,7 +30,9 @@ project "OrionEngine"
     files 
     {
         "%{prj.name}/src/**.h",
-        "%{prj.name}/src/**.cpp"
+        "%{prj.name}/src/**.cpp",
+        "%{prj.name}/vendor/glm/glm/**.hpp",
+        "%{prj.name}/vendor/glm/glm/**.inl"
     }
 
     includedirs
@@ -38,7 +41,8 @@ project "OrionEngine"
         "%{prj.name}/src",
         "%{IncludeDir.GLFW}",
         "%{IncludeDir.Glad}",
-        "%{IncludeDir.ImGui}"
+        "%{IncludeDir.ImGui}",
+        "%{IncludeDir.glm}"
     }
     links{
         "GLFW",
@@ -93,7 +97,9 @@ project "Sandbox"
     includedirs
     {
         "OrionEngine/vendor/spdlog/include",
-        "OrionEngine/src"
+        "OrionEngine/src",
+        "OrionEngine/vendor",
+        "%{IncludeDir.glm}"
     }
 
     links 

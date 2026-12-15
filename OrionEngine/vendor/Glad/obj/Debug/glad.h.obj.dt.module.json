@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "D:\\Projects\\OrionEngine\\OrionEngine\\OrionEngine\\vendor\\Glad\\obj\\Debug\\glad.h.obj.dt.obj",
+            "outputs": [
+                "D:\\Projects\\OrionEngine\\OrionEngine\\OrionEngine\\vendor\\Glad\\obj\\Debug\\glad.h.obj.dt.module.json",
+                "D:\\Projects\\OrionEngine\\OrionEngine\\OrionEngine\\vendor\\Glad\\obj\\Debug\\glad.h.obj.dt.d.json"
+            ],
+            "requires": []
+        }
+    ]
+}

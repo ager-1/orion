@@ -7,3 +7,6 @@
 [submodule "OrionEngine/vendor/imgui"]
 	path = OrionEngine/vendor/imgui
 	url = https://github.com/ager-1/imgui
+[submodule "OrionEngine/vendor/glm"]
+	path = OrionEngine/vendor/glm
+	url = https://github.com/g-truc/glm

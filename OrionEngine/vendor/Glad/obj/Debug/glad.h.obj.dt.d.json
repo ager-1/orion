@@ -1,0 +1,12 @@
+{
+    "Version": "1.2",
+    "Data": {
+        "Source": "d:\\projects\\orionengine\\orionengine\\orionengine\\vendor\\glad\\include\\glad\\glad.h",
+        "ProvidedModule": "",
+        "Includes": [
+            "d:\\projects\\orionengine\\orionengine\\orionengine\\vendor\\glad\\include\\khr\\khrplatform.h"
+        ],
+        "ImportedModules": [],
+        "ImportedHeaderUnits": []
+    }
+}
