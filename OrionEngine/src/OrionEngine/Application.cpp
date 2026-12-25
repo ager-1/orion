@@ -29,7 +29,7 @@ namespace OrionEngine {
     {
         EventDispatcher dispatcher(e);
         dispatcher.Dispatch<WindowCloseEvent>(BIND_EVENT_FN(OnWindowClose));
-        OE_CORE_TRACE("{0}", e.ToString());
+        //OE_CORE_TRACE("{0}", e.ToString());
         for (auto it = m_LayerStack.end(); it != m_LayerStack.begin(); ) {
             (*--it)->OnEvent(e);
             if (e.m_Handled) break;

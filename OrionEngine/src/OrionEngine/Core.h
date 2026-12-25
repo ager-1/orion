@@ -1,11 +1,15 @@
 #pragma once
 
 #ifdef OE_PLATFORM_WINDOWS
+#if OE_DYNAMIC_LINK
 	#ifdef OE_BUILD_DLL
 		#define ORIONENGINE_API __declspec(dllexport)
 	#else
 		#define ORIONENGINE_API __declspec(dllimport)
 	#endif
+#else
+	#define ORIONENGINE_API
+#endif
 #else
 	#error Orion Engine only supports Windows!
 #endif

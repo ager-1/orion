@@ -11,6 +11,12 @@ public:
 		//OE_INFO("ExampleLayer::Update");
 		if (OrionEngine::Input::IsKeyPressed(OE_KEY_TAB)) OE_TRACE("TAB IS PRESSED!");
 	}
+	virtual void OnImGuiRender() override {
+		ImGui::Begin("Test");
+		ImGui::Text("Hello!");
+		//ImGui::ColorEdit4("", new float[4]);
+		ImGui::End();
+	}
 	void OnEvent(OrionEngine::Event& event) override {
 		//OE_TRACE("{0}", event.ToString());
 	}
