@@ -5,10 +5,10 @@
 namespace OrionEngine {
 	VertexArray* VertexArray::Create() {
 		switch (Renderer::GetAPI()) {
-			case RendererAPI::None:
+			case RenderAPI::API::None:
 				OE_CORE_ASSERT(false, "RendererAPI::None is not supported!");
 				return nullptr;
-			case RendererAPI::OpenGL:
+			case RenderAPI::API::OpenGL:
 				return new OpenGLVertexArray();
 		}
 		OE_CORE_ASSERT(false, "Unknown RendererAPI!");

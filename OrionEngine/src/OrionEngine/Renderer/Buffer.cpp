@@ -6,25 +6,25 @@ namespace OrionEngine {
 	VertexBuffer* VertexBuffer::Create(float* vertices, uint32_t size) 
 	{
 		switch (Renderer::GetAPI()) {
-			case RendererAPI::None:
-				OE_CORE_ASSERT(false, "RendererAPI::None is not supported!");
+			case RenderAPI::API::None:
+				OE_CORE_ASSERT(false, "RenderAPI::None is not supported!");
 				return nullptr;
-			case RendererAPI::OpenGL:
+			case RenderAPI::API::OpenGL:
 				return new OpenGLVertexBuffer(vertices, size);
 		}
-		OE_CORE_ASSERT(false, "Unknown RendererAPI!");
+		OE_CORE_ASSERT(false, "Unknown RenderAPI!");
 		return nullptr;
 	}
 	IndexBuffer* IndexBuffer::Create(uint32_t* indices, uint32_t size)
 	{
 		switch (Renderer::GetAPI()) {
-			case RendererAPI::None:
-				OE_CORE_ASSERT(false, "RendererAPI::None is not supported!");
+			case RenderAPI::API::None:
+				OE_CORE_ASSERT(false, "RenderAPI::None is not supported!");
 				return nullptr;
-			case RendererAPI::OpenGL:
+			case RenderAPI::API::OpenGL:
 				return new OpenGLIndexBuffer(indices, size);
 		}
-		OE_CORE_ASSERT(false, "Unknown RendererAPI!");
+		OE_CORE_ASSERT(false, "Unknown RenderAPI!");
 		return nullptr;
 	}
 }
