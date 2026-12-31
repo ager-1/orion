@@ -3,7 +3,8 @@
 #include "OrionEngine/Events/ApplicationEvent.h"
 #include "OrionEngine/Events/MouseEvent.h"
 #include "OrionEngine/Events/KeyEvent.h"
-#include <glad/glad.h>
+#include "Platform/OpenGL/OpenGLContext.h"
+//#include <glad/glad.h>
 namespace OrionEngine {
 	static bool s_GLFWInitialized = false;
 	static void GLFWErrorCallback(int error, const char* description) {
@@ -21,6 +22,7 @@ namespace OrionEngine {
 		m_Data.Width = props.Width;
 		m_Data.Height = props.Height;
 		OE_CORE_INFO("Creating Window {0} ({1}, {2})", props.Title, props.Width, props.Height);
+		
 		if (!s_GLFWInitialized) {
 			int success = glfwInit();
 			OE_CORE_ASSERT(success, "Could not initialize GLFW");
@@ -28,9 +30,9 @@ namespace OrionEngine {
 			s_GLFWInitialized = true;
 		}
 		m_Window = glfwCreateWindow((int)props.Width, (int)props.Height, m_Data.Title.c_str(), nullptr, nullptr);
-		glfwMakeContextCurrent(m_Window);
-		int status = gladLoadGLLoader((GLADloadproc)glfwGetProcAddress);
-		OE_CORE_ASSERT(status, "Failed to initialize Glad");
+		m_Context = new OpenGLContext(m_Window);
+		m_Context->Init();
+		
 		glfwSetWindowUserPointer(m_Window, &m_Data);
 		SetVSync(true);
 
@@ -113,7 +115,7 @@ namespace OrionEngine {
 	void WindowsWindow::Shutdown() { glfwDestroyWindow(m_Window); }
 	void WindowsWindow::OnUpdate() {
 		glfwPollEvents();
-		glfwSwapBuffers(m_Window);
+		m_Context->SwapBuffers();
 	}
 	void WindowsWindow::SetVSync(bool enabled) {
 		if (enabled) glfwSwapInterval(1);
