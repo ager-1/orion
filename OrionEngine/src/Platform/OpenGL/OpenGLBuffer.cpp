@@ -3,7 +3,7 @@
 #include <glad/glad.h>
 namespace OrionEngine {
 	//-----------------------------------------------------------------------
-	//---------------VERTEX BUFFER--------------------------------------------
+	//---------------VERTEX BUFFER-------------------------------------------
 	OpenGLVertexBuffer::OpenGLVertexBuffer(float* vertices, uint32_t size)
 	{
 		glCreateBuffers(1, &m_RendererID);
