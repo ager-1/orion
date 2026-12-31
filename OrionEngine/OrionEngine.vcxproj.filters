@@ -1362,6 +1362,8 @@
     <ClInclude Include="src\OrionEngine\Renderer\Buffer.h" />
     <ClInclude Include="src\Platform\OpenGL\OpenGLBuffer.h" />
     <ClInclude Include="src\OrionEngine\Renderer\Renderer.h" />
+    <ClInclude Include="src\OrionEngine\Renderer\VertexArray.h" />
+    <ClInclude Include="src\Platform\OpenGL\OpenGLVertexArray.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Layer.cpp">
@@ -1396,5 +1398,7 @@
     <ClCompile Include="src\OrionEngine\Renderer\Buffer.cpp" />
     <ClCompile Include="src\Platform\OpenGL\OpenGLBuffer.cpp" />
     <ClCompile Include="src\OrionEngine\Renderer\Renderer.cpp" />
+    <ClCompile Include="src\OrionEngine\Renderer\VertexArray.cpp" />
+    <ClCompile Include="src\Platform\OpenGL\OpenGLVertexArray.cpp" />
   </ItemGroup>
 </Project>
