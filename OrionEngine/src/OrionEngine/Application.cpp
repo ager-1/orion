@@ -3,11 +3,12 @@
 #include "OrionEngine/Log.h"
 #include "Input.h"
 #include "OrionEngine/Renderer/Renderer.h"
-
 namespace OrionEngine {
 #define BIND_EVENT_FN(x) std::bind(&Application::x, this, std::placeholders::_1)
     Application* Application::s_Instance = nullptr;
-    Application::Application() {
+    Application::Application()
+        :m_Camera(-1.6f, 1.6f, -0.9f, 0.9f)
+    {
         OE_CORE_ASSERT(!s_Instance, "Application already exists!");
         s_Instance = this;
         m_Window = std::unique_ptr<Window>(Window::Create());
@@ -53,12 +54,13 @@ namespace OrionEngine {
             #version 330 core
             layout(location = 0) in vec3 a_Position;
             layout(location = 1) in vec4 a_Color;
+            uniform mat4 u_ViewProjection;
             out vec3 v_Position;
             out vec4 v_Color;
             void main(){
                 v_Position = a_Position;
                 v_Color = a_Color;
-                gl_Position = vec4(a_Position, 1.0);
+                gl_Position = u_ViewProjection * vec4(a_Position, 1.0);
             }
         )";
         std::string fragmentSrc = R"(
@@ -76,10 +78,11 @@ namespace OrionEngine {
             #version 330 core
             layout(location = 0) in vec3 a_Position;
             layout(location = 1) in vec4 a_Color;
+            uniform mat4 u_ViewProjection;
             out vec3 v_Position;
             void main(){
                 v_Position = a_Position;
-                gl_Position = vec4(a_Position, 1.0);
+                gl_Position = u_ViewProjection * vec4(a_Position, 1.0);
             }
         )";
         std::string RedShaderfragmentSrc = R"(
@@ -118,12 +121,11 @@ namespace OrionEngine {
 
             RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
             RenderCommand::Clear();
-
-            Renderer::BeginScene();
-            m_RedShader->Bind();
-            Renderer::Submit(m_SquareVA);
-            m_Shader->Bind();
-            Renderer::Submit(m_VertexArray);
+            m_Camera.SetPosition({ 0.5f, 0.5f, 0.5f });
+            m_Camera.SetRotation({45.0f});
+            Renderer::BeginScene(m_Camera);
+            Renderer::Submit(m_RedShader, m_SquareVA);
+            Renderer::Submit(m_Shader, m_VertexArray);
             Renderer::EndScene();
 
             for (Layer* layer : m_LayerStack)

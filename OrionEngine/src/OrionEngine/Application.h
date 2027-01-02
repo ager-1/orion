@@ -8,6 +8,7 @@
 #include "Renderer/Shader.h"
 #include "Renderer/Buffer.h"
 #include "Renderer/VertexArray.h"
+#include "OrionEngine/Renderer/OrthographicCamera.h"
 namespace OrionEngine {
 
 	class ORIONENGINE_API Application
@@ -33,6 +34,7 @@ namespace OrionEngine {
 
 		std::shared_ptr<Shader> m_RedShader;
 		std::shared_ptr<VertexArray> m_SquareVA;
+		OrthographicCamera m_Camera;
 
 	private:
 		static Application* s_Instance;

@@ -168,6 +168,7 @@
     <ClInclude Include="src\OrionEngine\Log.h" />
     <ClInclude Include="src\OrionEngine\MouseButtonCodes.h" />
     <ClInclude Include="src\OrionEngine\Renderer\Buffer.h" />
+    <ClInclude Include="src\OrionEngine\Renderer\OrthographicCamera.h" />
     <ClInclude Include="src\OrionEngine\Renderer\RenderAPI.h" />
     <ClInclude Include="src\OrionEngine\Renderer\RenderCommand.h" />
     <ClInclude Include="src\OrionEngine\Renderer\RenderContext.h" />
@@ -610,6 +611,7 @@
     <ClCompile Include="src\OrionEngine\ImGui\ImGuiLayer.cpp" />
     <ClCompile Include="src\OrionEngine\Log.cpp" />
     <ClCompile Include="src\OrionEngine\Renderer\Buffer.cpp" />
+    <ClCompile Include="src\OrionEngine\Renderer\OrthographicCamera.cpp" />
     <ClCompile Include="src\OrionEngine\Renderer\RenderAPI.cpp" />
     <ClCompile Include="src\OrionEngine\Renderer\RenderCommand.cpp" />
     <ClCompile Include="src\OrionEngine\Renderer\Renderer.cpp" />
