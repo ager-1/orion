@@ -157,6 +157,7 @@
     <ClInclude Include="src\OrionEngine.h" />
     <ClInclude Include="src\OrionEngine\Application.h" />
     <ClInclude Include="src\OrionEngine\Core.h" />
+    <ClInclude Include="src\OrionEngine\Core\Timestep.h" />
     <ClInclude Include="src\OrionEngine\EntryPoint.h" />
     <ClInclude Include="src\OrionEngine\Events\ApplicationEvent.h" />
     <ClInclude Include="src\OrionEngine\Events\Event.h" />

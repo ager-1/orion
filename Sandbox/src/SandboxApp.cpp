@@ -87,24 +87,24 @@ public:
         )";
         m_RedShader.reset(new OrionEngine::Shader(RedShadervertexSrc, RedShaderfragmentSrc));
 	}
-	void OnUpdate() override {
+	void OnUpdate(OrionEngine::Timestep ts) override { //ts gives seconds
         if (OrionEngine::Input::IsKeyPressed(OE_KEY_LEFT)) {
-            m_CameraPosition.x -= m_CameraMoveSpeed;
+            m_CameraPosition.x -= m_CameraMoveSpeed * ts;
         }
         else if (OrionEngine::Input::IsKeyPressed(OE_KEY_RIGHT)) {
-            m_CameraPosition.x += m_CameraMoveSpeed;
+            m_CameraPosition.x += m_CameraMoveSpeed * ts;
         }
         if (OrionEngine::Input::IsKeyPressed(OE_KEY_UP)) {
-            m_CameraPosition.y += m_CameraMoveSpeed;
+            m_CameraPosition.y += m_CameraMoveSpeed * ts;
         }
         else if (OrionEngine::Input::IsKeyPressed(OE_KEY_DOWN)) {
-            m_CameraPosition.y -= m_CameraMoveSpeed;
+            m_CameraPosition.y -= m_CameraMoveSpeed * ts;
         }
         if (OrionEngine::Input::IsKeyPressed(OE_KEY_Q)) {
-            m_CameraRotation += m_CameraRotationSpeed;
+            m_CameraRotation += m_CameraRotationSpeed * ts;
         }
         else if (OrionEngine::Input::IsKeyPressed(OE_KEY_E)) {
-            m_CameraRotation -= m_CameraRotationSpeed;
+            m_CameraRotation -= m_CameraRotationSpeed * ts;
         }
 		OrionEngine::RenderCommand::SetClearColor({ 0.1f, 0.1f, 0.1f, 1 });
 		OrionEngine::RenderCommand::Clear();
@@ -129,9 +129,9 @@ private:
 	std::shared_ptr<OrionEngine::VertexArray> m_SquareVA;
 	OrionEngine::OrthographicCamera m_Camera;
     glm::vec3 m_CameraPosition;
-    float m_CameraMoveSpeed = 0.1f;
+    float m_CameraMoveSpeed = 3.0f;
     float m_CameraRotation = 0.0f;
-    float m_CameraRotationSpeed = 0.3f;
+    float m_CameraRotationSpeed = 50.0f;
 };
 class Sandbox : public OrionEngine::Application {
 public:

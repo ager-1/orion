@@ -5,13 +5,11 @@
 #include "Events/Event.h"
 #include "OrionEngine/Events/ApplicationEvent.h"
 #include "OrionEngine/ImGui/ImGuiLayer.h"
-#include "Renderer/Shader.h"
-#include "Renderer/Buffer.h"
-#include "Renderer/VertexArray.h"
-#include "OrionEngine/Renderer/OrthographicCamera.h"
+#include "OrionEngine/Core/Timestep.h"
+
 namespace OrionEngine {
 
-	class ORIONENGINE_API Application
+	class Application
 	{
 	public:
 		Application();
@@ -25,10 +23,12 @@ namespace OrionEngine {
 		inline Window& GetWindow() { return *m_Window; }
 	private:
 		bool OnWindowClose(WindowCloseEvent& e);
+	private:
 		std::unique_ptr<Window> m_Window;
 		ImGuiLayer* m_ImGuiLayer;
 		bool m_Running = true;
 		LayerStack m_LayerStack;
+		float m_LastFrameTime = 0.0f;
 	private:
 		static Application* s_Instance;
 	};
